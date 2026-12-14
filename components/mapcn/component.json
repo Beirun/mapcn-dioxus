@@ -1,0 +1,10 @@
+{
+  "name": "mapcn",
+  "description": "Map components for Dioxus on MapLibre GL: map, controls, markers, popups, routes and clusters.",
+  "authors": ["Beirun"],
+  "exclude": ["component.json"],
+  "cargoDependencies": [
+    { "name": "serde", "version": "1", "features": ["derive"], "default_features": true },
+    { "name": "serde_json", "version": "1", "default_features": true }
+  ]
+}

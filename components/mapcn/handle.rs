@@ -1,12 +1,12 @@
-use crate::bridge::call;
-use crate::map::MapContext;
-use crate::types::LngLat;
+use super::bridge::call;
+use super::map::MapContext;
+use super::types::LngLat;
 use dioxus::prelude::*;
 use serde_json::{json, Value};
 
 /// Imperative access to a map's camera.
 ///
-/// Inside a [`Map`](crate::Map) use [`use_map`]. Anywhere else, give the map an `id`
+/// Inside a [`Map`](super::Map) use [`use_map`]. Anywhere else, give the map an `id`
 /// and build a handle with [`MapHandle::new`].
 #[derive(Clone, Debug, PartialEq)]
 pub struct MapHandle {
@@ -88,7 +88,7 @@ impl MapHandle {
     }
 }
 
-/// The handle for the nearest enclosing [`Map`](crate::Map). Panics outside one.
+/// The handle for the nearest enclosing [`Map`](super::Map). Panics outside one.
 pub fn use_map() -> MapHandle {
     let ctx = use_context::<MapContext>();
     MapHandle::new(ctx.id)

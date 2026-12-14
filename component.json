@@ -1,0 +1,5 @@
+{
+  "name": "mapcn-dioxus",
+  "description": "Map components for Dioxus, built on MapLibre GL.",
+  "members": ["components/mapcn"]
+}

@@ -1,5 +1,5 @@
-use crate::bridge::call;
-use crate::map::MapContext;
+use super::bridge::call;
+use super::map::MapContext;
 use dioxus::prelude::*;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

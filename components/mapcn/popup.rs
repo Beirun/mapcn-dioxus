@@ -1,5 +1,5 @@
-use crate::bridge::{call, listen, next_id};
-use crate::map::MapContext;
+use super::bridge::{call, listen, next_id};
+use super::map::MapContext;
 use dioxus::prelude::*;
 use serde::Deserialize;
 use serde_json::json;
