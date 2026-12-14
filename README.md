@@ -71,11 +71,11 @@ containers. Routes and clusters live in the map style; the bridge replays them a
 dx serve --package mapcn-demo --platform web
 ```
 
-The demo needs `dx` 0.7. It shows a basic map with click popups, markers, the camera handle, a
+The demo needs `dx` 0.7. Add `--platform android` to run it on a connected phone (needs the Android SDK, NDK and a JDK). It shows a basic map with click popups, markers, the camera handle, a
 route, 600 clustered points and a globe.
 
 ## Limits
 
-- Tested in a browser (`web`) only. Desktop and mobile use the same `document::eval` path but are untested.
+- Tested in Chrome (`web`) and in the Android WebView on one Xiaomi phone. Desktop and iOS use the same `document::eval` path but are untested.
 - MapLibre and the basemaps load over the network, so the first paint needs a connection.
 - `center`, `zoom`, `pitch` and `bearing` on `Map` set the starting view only. Use `MapHandle` afterwards.
