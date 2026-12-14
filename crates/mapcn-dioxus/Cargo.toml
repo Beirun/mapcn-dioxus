@@ -1,0 +1,13 @@
+[package]
+name = "mapcn-dioxus"
+version = "0.1.0"
+edition = "2021"
+description = "Beautiful, ready-to-use map components for Dioxus, built on MapLibre GL"
+license = "MIT"
+keywords = ["dioxus", "map", "maplibre", "gis", "ui"]
+categories = ["gui", "web-programming"]
+
+[dependencies]
+dioxus = { workspace = true, features = ["macro", "html", "signals", "hooks", "document"] }
+serde = { workspace = true }
+serde_json = { workspace = true }

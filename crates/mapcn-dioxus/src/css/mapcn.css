@@ -1,0 +1,277 @@
+/* mapcn-dioxus styles. Override any --mapcn-* variable on .mapcn-root (or an ancestor) to restyle. */
+
+.mapcn-root {
+  --mapcn-bg: #ffffff;
+  --mapcn-fg: #0a0a0a;
+  --mapcn-muted: #f4f4f5;
+  --mapcn-muted-fg: #71717a;
+  --mapcn-border: #e4e4e7;
+  --mapcn-accent: #f4f4f5;
+  --mapcn-primary: #3b82f6;
+  --mapcn-radius: 0.5rem;
+  --mapcn-shadow: 0 4px 16px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.1);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--mapcn-muted);
+  color: var(--mapcn-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+}
+
+.mapcn-root[data-mapcn-theme="dark"] {
+  --mapcn-bg: #18181b;
+  --mapcn-fg: #fafafa;
+  --mapcn-muted: #27272a;
+  --mapcn-muted-fg: #a1a1aa;
+  --mapcn-border: #3f3f46;
+  --mapcn-accent: #3f3f46;
+  --mapcn-shadow: 0 4px 16px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.4);
+}
+
+.mapcn-root:fullscreen {
+  border-radius: 0;
+}
+
+/* MapLibre's stylesheet sets `.maplibregl-map { position: relative }` and loads after
+   this one, so the selector needs the extra specificity to keep the canvas filling the root. */
+.mapcn-root .mapcn-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Elements Dioxus renders that JS later moves into a marker or popup. */
+.mapcn-pending {
+  position: absolute !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ---- loader ---- */
+
+.mapcn-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--mapcn-bg) 70%, transparent);
+  backdrop-filter: blur(2px);
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.mapcn-root[data-loaded="true"] .mapcn-loader {
+  opacity: 0;
+}
+
+.mapcn-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.mapcn-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mapcn-muted-fg);
+  animation: mapcn-pulse 1.2s infinite ease-in-out;
+}
+
+.mapcn-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.mapcn-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes mapcn-pulse {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+/* ---- controls ---- */
+
+.mapcn-controls {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mapcn-controls[data-position="top-left"] { top: 10px; left: 10px; }
+.mapcn-controls[data-position="top-right"] { top: 10px; right: 10px; }
+.mapcn-controls[data-position="bottom-left"] { bottom: 28px; left: 10px; }
+.mapcn-controls[data-position="bottom-right"] { bottom: 28px; right: 10px; }
+
+.mapcn-control-group {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--mapcn-border);
+  border-radius: var(--mapcn-radius);
+  background: var(--mapcn-bg);
+  box-shadow: var(--mapcn-shadow);
+}
+
+.mapcn-control-group > * + * {
+  border-top: 1px solid var(--mapcn-border);
+}
+
+.mapcn-control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mapcn-fg);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.mapcn-control-btn:hover {
+  background: var(--mapcn-accent);
+}
+
+.mapcn-control-btn:focus-visible {
+  outline: 2px solid var(--mapcn-primary);
+  outline-offset: -2px;
+}
+
+.mapcn-control-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mapcn-compass-icon {
+  transform: rotate(calc(-1 * var(--mapcn-bearing, 0deg)));
+  transition: transform 0.05s linear;
+}
+
+/* ---- markers ---- */
+
+.mapcn-marker {
+  cursor: pointer;
+}
+
+.mapcn-marker-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: var(--mapcn-primary);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+
+.mapcn-marker-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--mapcn-fg);
+  text-shadow: 0 0 3px var(--mapcn-bg), 0 0 3px var(--mapcn-bg), 0 0 3px var(--mapcn-bg);
+  pointer-events: none;
+}
+
+.mapcn-marker-label[data-position="top"] { bottom: 100%; margin-bottom: 4px; }
+.mapcn-marker-label[data-position="bottom"] { top: 100%; margin-top: 4px; }
+
+/* ---- popups and tooltips (MapLibre owns the container, we restyle it) ---- */
+
+.mapcn-root .maplibregl-popup-content {
+  padding: 0;
+  border: 1px solid var(--mapcn-border);
+  border-radius: var(--mapcn-radius);
+  background: var(--mapcn-bg);
+  color: var(--mapcn-fg);
+  box-shadow: var(--mapcn-shadow);
+  font-family: inherit;
+}
+
+.mapcn-root .maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.mapcn-root .maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.mapcn-root .maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
+  border-bottom-color: var(--mapcn-bg);
+}
+
+.mapcn-root .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.mapcn-root .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.mapcn-root .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {
+  border-top-color: var(--mapcn-bg);
+}
+
+.mapcn-root .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--mapcn-bg); }
+.mapcn-root .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--mapcn-bg); }
+
+.mapcn-root .maplibregl-popup-close-button {
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--mapcn-muted-fg);
+}
+
+.mapcn-root .maplibregl-popup-close-button:hover {
+  background: var(--mapcn-accent);
+  color: var(--mapcn-fg);
+}
+
+.mapcn-popup-body {
+  padding: 12px;
+  min-width: 120px;
+}
+
+.mapcn-root .mapcn-tooltip {
+  pointer-events: none;
+}
+
+.mapcn-root .mapcn-tooltip .maplibregl-popup-content {
+  padding: 0;
+  background: var(--mapcn-fg);
+  color: var(--mapcn-bg);
+  border-color: transparent;
+  border-radius: 6px;
+}
+
+.mapcn-root .mapcn-tooltip .maplibregl-popup-tip {
+  display: none;
+}
+
+.mapcn-tooltip-body {
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---- attribution follows the theme ---- */
+
+.mapcn-root .maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--mapcn-bg) 80%, transparent);
+  color: var(--mapcn-muted-fg);
+}
+
+.mapcn-root .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
