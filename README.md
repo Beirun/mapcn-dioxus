@@ -4,9 +4,29 @@ Map components for Dioxus, modeled on [mapcn](https://mapcn.dev). The crate wrap
 [MapLibre GL JS](https://maplibre.org) and uses the free CARTO basemaps, so there is no API key
 and no Tailwind requirement. The map follows light and dark mode on its own.
 
+## Install
+
+Copy the source into your project, like shadcn, so you can edit it:
+
+```sh
+dx components add mapcn --git https://github.com/Beirun/mapcn-dioxus
+```
+
+This puts the files in `src/components/mapcn/` and adds `serde` and `serde_json` to your
+`Cargo.toml`. Then add `mod components;` to `main.rs` and `use components::mapcn::*;` where you
+need the maps. Pass `--module-path` to put them somewhere else.
+
+Or depend on the crate and get updates through git:
+
+```sh
+cargo add --git https://github.com/Beirun/mapcn-dioxus mapcn-dioxus
+```
+
+## Example
+
 ```rust
 use dioxus::prelude::*;
-use mapcn_dioxus::*;
+use mapcn_dioxus::*; // with `dx components add`: use crate::components::mapcn::*;
 
 #[component]
 fn App() -> Element {

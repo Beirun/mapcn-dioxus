@@ -1,5 +1,5 @@
-use crate::bridge::{call, ensure_init, listen, next_id};
-use crate::types::{LngLat, Projection, Theme, ViewState};
+use super::bridge::{call, ensure_init, listen, next_id};
+use super::types::{LngLat, Projection, Theme, ViewState};
 use dioxus::prelude::*;
 use serde::Deserialize;
 use serde_json::json;
@@ -29,7 +29,7 @@ enum MapEvent {
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MapProps {
-    /// DOM id and bridge id. Set it when you need a [`MapHandle`](crate::MapHandle)
+    /// DOM id and bridge id. Set it when you need a [`MapHandle`](super::MapHandle)
     /// outside the map's children. Must be unique on the page.
     #[props(into)]
     pub id: Option<String>,
